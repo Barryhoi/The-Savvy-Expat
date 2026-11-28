@@ -27,7 +27,7 @@ const definitions = {
   funds: ["Liquid relocation funds", "text"],
   logistics: ["Outstanding logistics", "text"],
   obstacle: ["Biggest relocation obstacle", "text"],
-  whyUs: ["Why The Savvy Expat", "text"],
+  whyUs: ["Why relocation help", "text"],
 };
 const retained = JSON.parse(fs.readFileSync("lib/close-fields.json", "utf8"));
 const existing = (await api("custom_field/lead/")).data;

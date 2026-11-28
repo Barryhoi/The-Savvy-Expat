@@ -29,7 +29,7 @@ export const BOOK_QUESTIONS = {
 export const ARRANGEMENTS_QUESTION = "Have you confirmed your flight dates and what arrangements do you need to finalize before the move?";
 
 // Free-text question added Oct 15 2026 (Evan). Optional on Calendly's form;
-// saved to the Close field "Why The Savvy Expat". Reworded Nov 28 2026 (Evan):
+// saved to the Close field "Why relocation help" (renamed Nov 28 2026). Reworded Nov 28 2026 (Evan):
 // "The Savvy Expat" removed so people answer with the pain behind their move.
 export const WHY_QUESTION = "What made you want to look into professional relocation support?";
 
