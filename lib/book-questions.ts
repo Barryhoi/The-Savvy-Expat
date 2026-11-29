@@ -21,10 +21,18 @@ export const BOOK_QUESTIONS = {
     options: ["Under $1,000", "$1,000–$2,500", "$2,500–$4,000", "$4,000+"],
     required: true,
   },
+  // Added Nov 29 2026 (Evan): one click that separates people ready to move
+  // from people still deciding. "Still deciding" flags the Close note for Sam.
+  flights: {
+    name: "Have you booked your flight tickets yet?",
+    options: ["Yes, my flights are booked", "Not yet, but I'm ready to get help planning the move now", "Not yet, I'm still deciding"],
+    required: true,
+  },
 } as const;
 
 // Short-answer question that replaced the arrangements choice on Oct 20 2026
-// (Evan), so Sam has context before the call. Required on Calendly's form;
+// (Evan), so Sam has context before the call. Optional since Nov 29 2026, when
+// the flights question above took over the qualifying job;
 // saved to the Close field "Outstanding logistics".
 export const ARRANGEMENTS_QUESTION = "Have you confirmed your flight dates and what arrangements do you need to finalize before the move?";
 
@@ -33,12 +41,12 @@ export const ARRANGEMENTS_QUESTION = "Have you confirmed your flight dates and w
 // "The Savvy Expat" removed so people answer with the pain behind their move.
 export const WHY_QUESTION = "What made you want to look into professional relocation support?";
 
-export type BookAnswers = { timeline: string; services: string[]; budget: string; logistics: string; why?: string };
+export type BookAnswers = { timeline: string; services: string[]; budget: string; flights?: string; logistics: string; why?: string };
 
 export function validBookAnswers(input: unknown): BookAnswers | null {
   if (!input || typeof input !== "object") return null;
   const raw = input as Record<string, unknown>;
-  const pick = (key: "timeline" | "budget") => {
+  const pick = (key: "timeline" | "budget" | "flights") => {
     const value = typeof raw[key] === "string" ? (raw[key] as string) : "";
     return (BOOK_QUESTIONS[key].options as readonly string[]).includes(value) ? value : "";
   };
@@ -46,8 +54,8 @@ export function validBookAnswers(input: unknown): BookAnswers | null {
     ? [...new Set(raw.services.filter((s): s is string => (BOOK_QUESTIONS.services.options as readonly string[]).includes(s as string)))]
     : [];
   const text = (key: "logistics" | "why") => typeof raw[key] === "string" ? (raw[key] as string).trim().slice(0, 1000) : "";
-  const answers = { timeline: pick("timeline"), services, budget: pick("budget"), logistics: text("logistics"), why: text("why") };
-  if (!answers.timeline || !answers.budget || !answers.logistics) return null;
+  const answers = { timeline: pick("timeline"), services, budget: pick("budget"), flights: pick("flights"), logistics: text("logistics"), why: text("why") };
+  if (!answers.timeline || !answers.budget || !answers.flights) return null;
   return answers;
 }
 
@@ -58,6 +66,7 @@ export function bookQuestionValues(answers: BookAnswers | null): Record<string, 
     [BOOK_QUESTIONS.timeline.name]: answers.timeline,
     [BOOK_QUESTIONS.services.name]: answers.services.join("\n"),
     [BOOK_QUESTIONS.budget.name]: answers.budget,
+    ...(answers.flights ? { [BOOK_QUESTIONS.flights.name]: answers.flights } : {}),
     ...(answers.logistics ? { [ARRANGEMENTS_QUESTION]: answers.logistics } : {}),
     ...(answers.why ? { [WHY_QUESTION]: answers.why } : {}),
   };

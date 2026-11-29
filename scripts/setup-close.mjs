@@ -26,6 +26,7 @@ const definitions = {
   budget: ["Monthly living budget", "text"],
   funds: ["Liquid relocation funds", "text"],
   logistics: ["Outstanding logistics", "text"],
+  flights: ["Flights booked", "text"],
   obstacle: ["Biggest relocation obstacle", "text"],
   whyUs: ["Why relocation help", "text"],
 };

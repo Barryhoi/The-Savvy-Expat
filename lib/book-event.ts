@@ -51,6 +51,7 @@ export function formAnswers(questions: QA[]) {
     budget: find(/monthly living expenses/i),
     funds: find(/liquid funds/i),
     logistics: find(/arrangements/i),
+    flights: find(/flight tickets/i),
   };
 }
 
@@ -61,7 +62,8 @@ export function disqualified(answers: ReturnType<typeof formAnswers>) {
   return /^12\+/.test(plain(answers.timeline)) ||
     /^No\b/i.test(plain(answers.funds)) ||
     /^Under/i.test(plain(answers.budget)) ||
-    /^I.m not ready to move forward/i.test(plain(answers.logistics));
+    /^I.m not ready to move forward/i.test(plain(answers.logistics)) ||
+    /still deciding/i.test(plain(answers.flights));
 }
 
 export async function syncFormBooking(invitee: any, inviteeUri: string, startTime?: string) {
@@ -83,6 +85,7 @@ export async function syncFormBooking(invitee: any, inviteeUri: string, startTim
       budget: answers.budget || undefined,
       funds: answers.funds || undefined,
       logistics: answers.logistics || undefined,
+      flights: answers.flights || undefined,
       whatsapp: answers.whatsapp || undefined,
       notes: answers.notes || undefined,
       why: answers.why || undefined,
@@ -165,6 +168,7 @@ export async function syncFormBooking(invitee: any, inviteeUri: string, startTim
           `Services: ${answers.services || "-"}`,
           `Monthly budget: ${answers.budget || "-"}`,
           answers.funds ? `Liquid funds: ${answers.funds}` : "",
+          answers.flights ? `Flights booked: ${answers.flights}` : "",
           `Flights & arrangements: ${answers.logistics || "-"}`,
           `WhatsApp: ${answers.whatsapp || "-"}`,
           answers.why ? `Why us: ${answers.why}` : "",
